@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng Ký Về Chùa Tu Học - Phật Giáo Việt Nam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            lotus: {
+              bg: '#FAF7F0',
+              card: '#FFFDF9',
+              warm: '#F3EDE0',
+              border: '#E5DCC9',
+              jade: '#1F5E5B',
+              jadeDark: '#154442',
+              jadeSoft: '#E6F2F1',
+              gold: '#B68938',
+              goldLight: '#FBF3E2',
+              ink: '#1E292B',
+              muted: '#5C6B6E',
+            }
+          },
+          boxShadow: {
+            zen: '0 8px 30px -6px rgba(31, 94, 91, 0.08), 0 2px 10px -2px rgba(182, 137, 56, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F0;
+      color: #1E292B;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .zen-pattern {
+      background-image: radial-gradient(#1F5E5B 0.55px, transparent 0.55px), radial-gradient(#B68938 0.55px, #FAF7F0 0.55px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      opacity: 0.045;
+    }
+    /* Custom scrollbar for smooth table and list experience */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EDE0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7B99E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1F5E5B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-lotus-jade selection:text-white">
+  <!-- Decorative subtle Zen dot background -->
+  <div class="fixed inset-0 zen-pattern pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Toast / Notification Banner (Non-blocking, never using alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navigation & Header -->
+  <header class="relative z-10 bg-lotus-card/95 backdrop-blur border-b border-lotus-border sticky top-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Inline Lotus & Dharma Wheel SVG Emblem -->
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lotus-jade to-lotus-jadeDark text-amber-100 flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+            <path d="M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M18.36 5.64l-2.12 2.12M7.76 16.24l-2.12 2.12" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-serif text-lg sm:text-xl font-bold text-lotus-jadeDark leading-tight">
+              Đăng Ký Về Chùa Tu Học
+            </h1>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-lotus-goldLight text-lotus-gold border border-amber-200/80">
+              26_Đăng ký về chùa tu học
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-lotus-muted">
+            Nam Mô Bổn Sư Thích Ca Mâu Ni Phật • Hỗ trợ sửa ngày về chùa &amp; phận sự linh hoạt
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Sheet Reference -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-lotus-warm p-1 border border-lotus-border">
+          <button
+            type="button"
+            id="tab-form-btn"
+            onclick="switchView('form')"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-lotus-jade text-white shadow-sm"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            <span>Đăng ký / Chỉnh sửa</span>
+          </button>
+          <button
+            type="button"
+            id="tab-list-btn"
+            onclick="switchView('list')"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-lotus-ink hover:bg-white/70"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="M9 12h6M9 16h6" />
+            </svg>
+            <span>Danh sách</span>
+            <span id="total-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-xs bg-lotus-jade/15 text-lotus-jadeDark font-bold">0</span>
+          </button>
+        </div>
+
+        <a
+          href="https://docs.google.com/spreadsheets/d/1FTFYdjtlKfegUGFJ3X_61GIzIKBjTJZ6anE2H5dxKJw/edit?gid=1647574336#gid=1647574336"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-lotus-goldLight text-lotus-jadeDark border border-lotus-border transition-colors flex items-center gap-1.5"
+          title="Mở bảng tính gốc trên Google Sheets"
+        >
+          <svg class="w-4 h-4 text-lotus-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+          <span class="hidden sm:inline">Bảng tính gốc</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Active / Latest Submission Quick Card (Shown when user just submitted or selected a record) -->
+    <section id="active-summary-card" class="hidden mb-6 bg-gradient-to-r from-lotus-jadeSoft via-lotus-card to-lotus-goldLight border border-lotus-jade/30 rounded-2xl p-4 sm:p-5 shadow-zen">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lotus-jade text-white">
+              Hồ sơ đang chọn
+            </span>
+            <span id="summary-code" class="text-xs font-mono text-lotus-muted"></span>
+            <span id="summary-status-pill" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <h2 id="summary-title" class="font-serif text-lg sm:text-xl font-bold text-lotus-ink"></h2>
+          <p id="summary-days-line" class="text-sm font-medium text-lotus-jadeDark"></p>
+          <p id="summary-details-line" class="text-xs sm:text-sm text-lotus-muted"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="openQuickDateModal(currentActiveId)"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-lotus-gold hover:bg-amber-700 text-white shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="M12 14l2 2 4-4" />
+            </svg>
+            <span>Sửa ngày về chùa</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="loadRecordIntoForm(currentActiveId)"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-lotus-warm text-lotus-jadeDark border border-lotus-jade/30 transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span>Sửa toàn bộ đăng ký</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="dismissSummaryCard()"
+            class="p-2.5 rounded-xl text-lotus-muted hover:text-lotus-ink hover:bg-white/60 transition-colors cursor-pointer"
+            title="Ẩn thẻ tóm tắt"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: REGISTRATION & EDIT FORM -->
+    <div id="view-form">
+      <!-- Intro Banner -->
+      <div class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 mb-6 shadow-zen">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-semibold tracking-wide uppercase text-lotus-jade bg-lotus-jadeSoft px-3 py-1 rounded-full mb-2">
+              Biểu mẫu tu học &amp; trợ duyên
+            </span>
+            <h2 id="form-mode-heading" class="font-serif text-xl sm:text-2xl font-bold text-lotus-ink">
+              Phiếu Đăng Ký Về Chùa Tu Học
+            </h2>
+            <p class="text-sm text-lotus-muted mt-1 leading-relaxed">
+              Quý Phật tử vui lòng điền đầy đủ thông tin bên dưới. Sau khi gửi, bạn vẫn có thể <strong class="text-lotus-jadeDark">sửa lại ngày về chùa</strong> hoặc cập nhật toàn bộ đăng ký bất kỳ lúc nào.
+            </p>
+          </div>
+          <div id="editing-indicator" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-4 py-3 text-xs sm:text-sm shrink-0">
+            <div class="font-bold flex items-center gap-1.5">
+              <span>Đang chỉnh sửa hồ sơ:</span>
+              <span id="editing-record-name" class="underline"></span>
+            </div>
+            <button type="button" onclick="resetFormToNew()" class="mt-1.5 text-xs font-semibold text-lotus-jade underline hover:text-lotus-jadeDark cursor-pointer">
+              + Hủy sửa &amp; tạo đăng ký mới
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form id="retreat-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+        <!-- SECTION 1: THÔNG TIN CƠ BẢN -->
+        <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+          <div class="flex items-center gap-2.5 pb-3.5 mb-5 border-b border-lotus-border">
+            <span class="w-7 h-7 rounded-lg bg-lotus-jade text-white text-xs font-bold flex items-center justify-center">1</span>
+            <h3 class="font-serif text-lg font-bold text-lotus-ink">Thông Tin Cơ Bản</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Tháng -->
+            <div>
+              <label for="field-month" class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                Tháng tu học <span class="text-rose-600">*</span>
+              </label>
+              <select id="field-month" name="month" required class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40 focus:border-lotus-jade">
+                <option value="Tháng 01">Tháng 01</option>
+                <option value="Tháng 02">Tháng 02</option>
+                <option value="Tháng 03">Tháng 03</option>
+                <option value="Tháng 04">Tháng 04</option>
+                <option value="Tháng 05">Tháng 05</option>
+                <option value="Tháng 06">Tháng 06</option>
+                <option value="Tháng 07">Tháng 07</option>
+                <option value="Tháng 08" selected>Tháng 08 (Mặc định)</option>
+                <option value="Tháng 09">Tháng 09</option>
+                <option value="Tháng 10">Tháng 10</option>
+                <option value="Tháng 11">Tháng 11</option>
+                <option value="Tháng 12">Tháng 12</option>
+              </select>
+            </div>
+
+            <!-- Họ và tên -->
+            <div>
+              <label for="field-fullname" class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                Họ và tên (Pháp danh nếu có) <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="field-fullname"
+                name="fullName"
+                required
+                placeholder="Ví dụ: Nguyễn Văn An - Nhuận Đức"
+                class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40 focus:border-lotus-jade"
+              />
+            </div>
+
+            <!-- Giới tính -->
+            <div>
+              <label class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                Giới tính <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="flex items-center justify-center gap-1.5 rounded-xl border border-lotus-border bg-white px-3 py-2.5 text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jadeSoft has-[:checked]:border-lotus-jade has-[:checked]:font-semibold has-[:checked]:text-lotus-jadeDark">
+                  <input type="radio" name="gender" value="Nam" required class="accent-lotus-jade" />
+                  <span>Nam</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 rounded-xl border border-lotus-border bg-white px-3 py-2.5 text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jadeSoft has-[:checked]:border-lotus-jade has-[:checked]:font-semibold has-[:checked]:text-lotus-jadeDark">
+                  <input type="radio" name="gender" value="Nữ" class="accent-lotus-jade" />
+                  <span>Nữ</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 rounded-xl border border-lotus-border bg-white px-3 py-2.5 text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jadeSoft has-[:checked]:border-lotus-jade has-[:checked]:font-semibold has-[:checked]:text-lotus-jadeDark">
+                  <input type="radio" name="gender" value="Khác" class="accent-lotus-jade" />
+                  <span>Khác</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Năm sinh -->
+            <div>
+              <label for="field-birthyear" class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                Năm sinh <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="number"
+                id="field-birthyear"
+                name="birthYear"
+                required
+                min="1920"
+                max="2026"
+                placeholder="Ví dụ: 1988"
+                class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40 focus:border-lotus-jade"
+              />
+            </div>
+
+            <!-- Điện thoại -->
+            <div>
+              <label for="field-phone" class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                Số điện thoại liên hệ <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="tel"
+                id="field-phone"
+                name="phone"
+                required
+                placeholder="Ví dụ: 0912 345 678"
+                class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40 focus:border-lotus-jade"
+              />
+            </div>
+
+            <!-- Tổ -->
+            <div>
+              <label for="field-group" class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                Tổ sinh hoạt <span class="text-rose-600">*</span>
+              </label>
+              <select id="field-group" name="group" onchange="toggleCustomGroupInput()" class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40 focus:border-lotus-jade">
+                <option value="Tổ 1">Tổ 1</option>
+                <option value="Tổ 2">Tổ 2</option>
+                <option value="Tổ 3">Tổ 3</option>
+                <option value="Tổ 4">Tổ 4</option>
+                <option value="Tổ 5">Tổ 5</option>
+                <option value="Tùy chọn khác">Tùy chọn khác...</option>
+              </select>
+              <input
+                type="text"
+                id="field-group-custom"
+                placeholder="Nhập tên tổ hoặc ban khác..."
+                class="hidden mt-2 w-full rounded-xl border border-lotus-border bg-lotus-warm/50 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: THÀNH PHẦN -->
+        <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-lotus-border">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-lotus-jade text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h3 class="font-serif text-lg font-bold text-lotus-ink">Thành Phần Tham Gia</h3>
+            </div>
+            <span class="text-xs text-lotus-muted">Có thể chọn một hoặc nhiều thành phần phù hợp</span>
+          </div>
+
+          <div id="components-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <!-- Populated by JS with all required components -->
+          </div>
+
+          <div class="mt-4">
+            <label for="field-component-note" class="block text-xs font-semibold text-lotus-muted mb-1">
+              Chi tiết thêm cho "Người thân, bạn bè..." hoặc thành phần khác (nếu có)
+            </label>
+            <input
+              type="text"
+              id="field-component-note"
+              placeholder="Ví dụ: Đi cùng 2 người thân, bạn bè..."
+              class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40"
+            />
+          </div>
+        </section>
+
+        <!-- SECTION 3: NGÀY VỀ CHÙA (CÓ THỂ SỬA LẠI ĐƯỢC BẤT KỲ LÚC NÀO) -->
+        <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-lotus-border">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-lotus-gold text-white text-xs font-bold flex items-center justify-center">3</span>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-lotus-ink">Ngày Về Chùa &amp; Thời Gian Dự Kiến</h3>
+                <p class="text-xs text-lotus-jadeDark font-medium">
+                  Lưu ý: Ngày về chùa có thể sửa lại được bất kỳ lúc nào (cả trước và sau khi gửi đăng ký).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-lotus-ink mb-2">
+                Chọn ngày về chùa <span class="text-rose-600">*</span>
+              </label>
+              <div id="return-days-container" class="flex flex-wrap gap-2.5">
+                <!-- Populated dynamically so custom days can also be added -->
+              </div>
+
+              <!-- Add custom return day -->
+              <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-md">
+                <input
+                  type="text"
+                  id="custom-day-input"
+                  placeholder="Thêm ngày khác (VD: Ngày 09, Ngày 13...)"
+                  class="flex-1 rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40"
+                />
+                <button
+                  type="button"
+                  onclick="addCustomReturnDay()"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-lotus-warm hover:bg-lotus-jadeSoft text-lotus-jadeDark border border-lotus-border transition-colors cursor-pointer shrink-0"
+                >
+                  + Thêm ngày
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div>
+                <label for="field-arrival-survey" class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                  Khảo sát thời gian về chùa
+                </label>
+                <select id="field-arrival-survey" class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40">
+                  <option value="Đầu giờ khóa lễ">Đầu giờ khóa lễ</option>
+                  <option value="Trước sám hối">Trước sám hối</option>
+                  <option value="Buổi sáng sớm (trước 7h00)">Buổi sáng sớm (trước 7h00)</option>
+                  <option value="Buổi trưa / đầu giờ chiều">Buổi trưa / đầu giờ chiều</option>
+                  <option value="Sau khóa lễ">Sau khóa lễ</option>
+                  <option value="Thời gian khác (ghi ở ghi chú)">Thời gian khác (ghi ở ghi chú)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="field-arrival-time-note" class="block text-sm font-semibold text-lotus-ink mb-1.5">
+                  Ghi chú giờ về / lý do điều chỉnh ngày về (nếu có)
+                </label>
+                <input
+                  type="text"
+                  id="field-arrival-time-note"
+                  placeholder="Ví dụ: Về sớm lúc 6h30 hoặc đổi sang ngày 11..."
+                  class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 & 5: NGỦ LẠI CHÙA & ĂN UỐNG TẠI CHÙA -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- SECTION 4: ĐĂNG KÝ NGỦ LẠI CHÙA -->
+          <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+            <div class="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-lotus-border">
+              <span class="w-7 h-7 rounded-lg bg-lotus-jade text-white text-xs font-bold flex items-center justify-center">4</span>
+              <h3 class="font-serif text-lg font-bold text-lotus-ink">Đăng Ký Ngủ Lại Chùa</h3>
+            </div>
+            <div id="overnight-container" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- SECTION 5: ĐĂNG KÝ ĂN UỐNG TẠI CHÙA -->
+          <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+            <div class="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-lotus-border">
+              <span class="w-7 h-7 rounded-lg bg-lotus-jade text-white text-xs font-bold flex items-center justify-center">5</span>
+              <h3 class="font-serif text-lg font-bold text-lotus-ink">Đăng Ký Ăn Uống Tại Chùa</h3>
+            </div>
+            <div id="meals-container" class="space-y-4">
+              <!-- Populated by JS grouped by Ngày 08, Ngày 10, Ngày 11 -->
+            </div>
+          </section>
+        </div>
+
+        <!-- SECTION 6: PHẬN SỰ (CÓ THỂ CHỌN LÀM CẢ SÁNG, CHIỀU, TỐI) -->
+        <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-5 border-b border-lotus-border">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-lotus-jade text-white text-xs font-bold flex items-center justify-center">6</span>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-lotus-ink">Đăng Ký Phận Sự Trợ Duyên</h3>
+                <p class="text-xs text-lotus-muted">Có thể chọn làm cả sáng, chiều, tối cho từng ngày hoặc toàn bộ các ngày</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="selectAllShiftsAllDays()"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-lotus-jadeSoft hover:bg-lotus-jade hover:text-white text-lotus-jadeDark border border-lotus-jade/30 transition-all cursor-pointer self-start sm:self-auto"
+            >
+              ✓ Chọn cả sáng, chiều, tối (tất cả ngày)
+            </button>
+          </div>
+
+          <div id="duty-days-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Populated by JS for Ngày 10, Ngày 11, Ngày 12 -->
+          </div>
+
+          <div class="mt-4">
+            <label for="field-duty-note" class="block text-xs font-semibold text-lotus-muted mb-1">
+              Mong muốn phận sự cụ thể (VD: Đón tiếp, dọn dẹp, hậu cần, thanh âm...)
+            </label>
+            <input
+              type="text"
+              id="field-duty-note"
+              placeholder="Nhập phận sự mong muốn nếu có..."
+              class="w-full rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40"
+            />
+          </div>
+        </section>
+
+        <!-- SECTION 7: ĐIỂM ĐÓN XE & HÌNH THỨC ĐI LẠI -->
+        <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-lotus-border">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-lotus-jade text-white text-xs font-bold flex items-center justify-center">7</span>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-lotus-ink">Điểm Đón Xe &amp; Hình Thức Đi Lại</h3>
+                <p class="text-xs text-lotus-muted">Chọn một hoặc nhiều mục phù hợp với lộ trình của bạn</p>
+              </div>
+            </div>
+            <input
+              type="text"
+              id="transport-filter"
+              oninput="renderTransportOptions()"
+              placeholder="Tìm nhanh điểm đón xe..."
+              class="w-full sm:w-64 rounded-xl border border-lotus-border bg-white px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40"
+            />
+          </div>
+
+          <div id="transport-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1">
+            <!-- Populated by JS with all 22 exact pickup & transport options -->
+          </div>
+        </section>
+
+        <!-- SECTION 8: BỔ SUNG, CAM KẾT & XÁC NHẬN -->
+        <section class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+          <div class="flex items-center gap-2.5 pb-3.5 mb-5 border-b border-lotus-border">
+            <span class="w-7 h-7 rounded-lg bg-lotus-jade text-white text-xs font-bold flex items-center justify-center">8</span>
+            <h3 class="font-serif text-lg font-bold text-lotus-ink">Đăng Ký Bổ Sung, Quy Ước &amp; Xác Nhận</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <!-- Văn nghệ -->
+            <div class="p-4 rounded-xl bg-lotus-warm/60 border border-lotus-border">
+              <div class="text-sm font-semibold text-lotus-ink mb-2">Tham gia chương trình văn nghệ</div>
+              <div class="flex gap-3">
+                <label class="flex-1 flex items-center justify-center gap-2 rounded-xl border border-lotus-border bg-white py-2 text-sm cursor-pointer has-[:checked]:bg-lotus-jade has-[:checked]:text-white has-[:checked]:border-lotus-jade font-medium">
+                  <input type="radio" name="performingArts" value="Có" class="hidden" />
+                  <span>Có tham gia</span>
+                </label>
+                <label class="flex-1 flex items-center justify-center gap-2 rounded-xl border border-lotus-border bg-white py-2 text-sm cursor-pointer has-[:checked]:bg-lotus-jade has-[:checked]:text-white has-[:checked]:border-lotus-jade font-medium">
+                  <input type="radio" name="performingArts" value="Không" checked class="hidden" />
+                  <span>Không</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Quy y trực tiếp -->
+            <div class="p-4 rounded-xl bg-lotus-warm/60 border border-lotus-border">
+              <div class="text-sm font-semibold text-lotus-ink mb-2">Đăng ký quy y trực tiếp tại chùa</div>
+              <div class="flex gap-3">
+                <label class="flex-1 flex items-center justify-center gap-2 rounded-xl border border-lotus-border bg-white py-2 text-sm cursor-pointer has-[:checked]:bg-lotus-jade has-[:checked]:text-white has-[:checked]:border-lotus-jade font-medium">
+                  <input type="radio" name="takingRefuge" value="Có" class="hidden" />
+                  <span>Có đăng ký</span>
+                </label>
+                <label class="flex-1 flex items-center justify-center gap-2 rounded-xl border border-lotus-border bg-white py-2 text-sm cursor-pointer has-[:checked]:bg-lotus-jade has-[:checked]:text-white has-[:checked]:border-lotus-jade font-medium">
+                  <input type="radio" name="takingRefuge" value="Không" checked class="hidden" />
+                  <span>Không</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ban tổ chức / Trạng thái duyệt -->
+          <div class="p-4 rounded-xl bg-lotus-jadeSoft/45 border border-lotus-jade/20 mb-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-lotus-jadeDark mb-3">
+              Thông tin duyệt &amp; xác nhận hồ sơ (Ban tổ chức / Tự cập nhật)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div>
+                <label for="field-status" class="block text-xs font-semibold text-lotus-ink mb-1">Trạng thái</label>
+                <select id="field-status" class="w-full rounded-xl border border-lotus-border bg-white px-3 py-2 text-xs sm:text-sm">
+                  <option value="Chờ duyệt">Chờ duyệt</option>
+                  <option value="Đã duyệt">Đã duyệt</option>
+                </select>
+              </div>
+              <div>
+                <label for="field-info-confirm" class="block text-xs font-semibold text-lotus-ink mb-1">Xác nhận thông tin</label>
+                <select id="field-info-confirm" class="w-full rounded-xl border border-lotus-border bg-white px-3 py-2 text-xs sm:text-sm">
+                  <option value="Chờ xác nhận">Chờ xác nhận</option>
+                  <option value="Đã kiểm tra thông tin">Đã kiểm tra thông tin</option>
+                </select>
+              </div>
+              <div>
+                <label for="field-cs-approved" class="block text-xs font-semibold text-lotus-ink mb-1">CS duyệt</label>
+                <input type="text" id="field-cs-approved" placeholder="Ví dụ: CS Minh..." class="w-full rounded-xl border border-lotus-border bg-white px-3 py-2 text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label for="field-ld-approved" class="block text-xs font-semibold text-lotus-ink mb-1">LĐ duyệt</label>
+                <input type="text" id="field-ld-approved" placeholder="Ví dụ: LĐ Huệ..." class="w-full rounded-xl border border-lotus-border bg-white px-3 py-2 text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label for="field-notes" class="block text-xs font-semibold text-lotus-ink mb-1">Ghi chú</label>
+                <input type="text" id="field-notes" placeholder="Ghi chú thêm..." class="w-full rounded-xl border border-lotus-border bg-white px-3 py-2 text-xs sm:text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mandatory Agreements -->
+          <div class="space-y-3">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-lotus-border bg-white hover:bg-lotus-warm/30 cursor-pointer">
+              <input type="checkbox" id="field-rules" required class="mt-1 w-4 h-4 accent-lotus-jade rounded shrink-0" />
+              <span class="text-xs sm:text-sm text-lotus-ink leading-relaxed">
+                <strong>Quy ước chung khi về chùa <span class="text-rose-600">*</span>:</strong> Tôi cam kết đã đọc và tuân thủ nội quy, oai nghi, giờ giấc sinh hoạt, giữ gìn vệ sinh chung và trang phục trang nghiêm khi về chùa tu học.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-lotus-border bg-white hover:bg-lotus-warm/30 cursor-pointer">
+              <input type="checkbox" id="field-privacy" required class="mt-1 w-4 h-4 accent-lotus-jade rounded shrink-0" />
+              <span class="text-xs sm:text-sm text-lotus-ink leading-relaxed">
+                <strong>Thỏa thuận đồng ý sử dụng thông tin cá nhân <span class="text-rose-600">*</span>:</strong> Tôi đồng ý cho Ban Tổ Chức sử dụng thông tin đăng ký để sắp xếp chỗ nghỉ, ăn uống, xe đưa đón, phân công phận sự và quản lý khóa tu.
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Submit Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            onclick="resetFormToNew()"
+            class="px-5 py-3 rounded-xl text-sm font-semibold bg-white hover:bg-lotus-warm text-lotus-ink border border-lotus-border transition-colors cursor-pointer"
+          >
+            Làm mới biểu mẫu
+          </button>
+          <button
+            type="submit"
+            id="submit-form-btn"
+            class="px-7 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-lotus-jade to-lotus-jadeDark hover:opacity-95 text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <span id="submit-btn-label">Gửi Đăng Ký Về Chùa</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- VIEW 2: LIST & MANAGEMENT -->
+    <div id="view-list" class="hidden space-y-6">
+      <!-- Stats & Controls -->
+      <div class="bg-lotus-card border border-lotus-border rounded-2xl p-5 sm:p-6 shadow-zen">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-lotus-ink">
+              Danh Sách &amp; Quản Lý Đăng Ký
+            </h2>
+            <p class="text-sm text-lotus-muted mt-0.5">
+              Dữ liệu được lưu cục bộ trên trình duyệt. Bạn có thể sửa nhanh <strong>Ngày về chùa</strong>, mở sửa toàn bộ hồ sơ, hoặc xuất file CSV để đồng bộ với Google Sheet.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="switchView('form'); resetFormToNew();"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-lotus-jade hover:bg-lotus-jadeDark text-white transition-colors cursor-pointer"
+            >
+              + Thêm đăng ký mới
+            </button>
+            <button
+              type="button"
+              onclick="exportToCSV()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-lotus-goldLight hover:bg-amber-100 text-lotus-jadeDark border border-amber-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Xuất CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div id="kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            type="text"
+            id="list-search"
+            oninput="renderRecordsList()"
+            placeholder="Tìm theo tên, SĐT, tổ, điểm đón..."
+            class="rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40"
+          />
+          <select id="list-filter-component" onchange="renderRecordsList()" class="rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40">
+            <option value="">Tất cả thành phần</option>
+          </select>
+          <select id="list-filter-status" onchange="renderRecordsList()" class="rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lotus-jade/40">
+            <option value="">Tất cả trạng thái duyệt</option>
+            <option value="Chờ duyệt">Chờ duyệt</option>
+            <option value="Đã duyệt">Đã duyệt</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Records Cards/Table -->
+      <div id="records-list-container" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Quick Edit Return Days Modal -->
+  <div id="quick-date-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-lotus-card border border-lotus-border rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-lotus-border pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-lotus-gold">Cập nhật nhanh</span>
+          <h3 id="modal-date-title" class="font-serif text-lg font-bold text-lotus-ink">Sửa Ngày Về Chùa</h3>
+        </div>
+        <button type="button" onclick="closeQuickDateModal()" class="p-1.5 rounded-lg text-lotus-muted hover:bg-lotus-warm cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-lotus-ink mb-2">Chọn các ngày về chùa:</label>
+        <div id="modal-days-checkboxes" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="modal-arrival-survey" class="block text-xs font-semibold text-lotus-ink mb-1">Khảo sát thời gian về</label>
+          <select id="modal-arrival-survey" class="w-full rounded-xl border border-lotus-border bg-white px-3 py-2 text-sm">
+            <option value="Đầu giờ khóa lễ">Đầu giờ khóa lễ</option>
+            <option value="Trước sám hối">Trước sám hối</option>
+            <option value="Buổi sáng sớm (trước 7h00)">Buổi sáng sớm (trước 7h00)</option>
+            <option value="Buổi trưa / đầu giờ chiều">Buổi trưa / đầu giờ chiều</option>
+            <option value="Sau khóa lễ">Sau khóa lễ</option>
+            <option value="Thời gian khác (ghi ở ghi chú)">Thời gian khác (ghi ở ghi chú)</option>
+          </select>
+        </div>
+        <div>
+          <label for="modal-arrival-note" class="block text-xs font-semibold text-lotus-ink mb-1">Ghi chú ngày/giờ về</label>
+          <input type="text" id="modal-arrival-note" placeholder="VD: Dời sang ngày 11..." class="w-full rounded-xl border border-lotus-border bg-white px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div id="modal-edit-history" class="bg-lotus-warm/70 rounded-xl p-3 text-xs text-lotus-muted max-h-28 overflow-y-auto hidden"></div>
+
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeQuickDateModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-lotus-border hover:bg-lotus-warm cursor-pointer">
+          Hủy
+        </button>
+        <button type="button" onclick="saveQuickDateModal()" class="px-5 py-2 rounded-xl text-sm font-bold bg-lotus-jade hover:bg-lotus-jadeDark text-white cursor-pointer">
+          Lưu ngày về chùa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 bg-lotus-card border-t border-lotus-border mt-10 py-5 px-4 sm:px-6 text-center text-xs sm:text-sm text-lotus-muted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Trang đăng ký về chùa tu học • Cấu trúc tương thích bảng tính <strong>26_Đăng ký về chùa tu học</strong></span>
+      <a
+        href="https://docs.google.com/spreadsheets/d/1FTFYdjtlKfegUGFJ3X_61GIzIKBjTJZ6anE2H5dxKJw/edit?gid=1647574336#gid=1647574336"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-lotus-jadeDark font-semibold underline hover:text-lotus-jade"
+      >
+        Xem Google Sheet gốc →
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & CONSTANTS (Exact options from user specification)
+    // =========================================================================
+    const STORAGE_KEY = 'chua_tu_hoc_registrations_v1';
+
+    const COMPONENT_OPTIONS = [
+      'Chính thức',
+      'Dự thính',
+      'Tùy hỷ',
+      'Gieo duyên',
+      'TC mới',
+      'CLB La Hầu La',
+      'CLB tuổi trẻ',
+      'Người thân, bạn bè...'
+    ];
+
+    const DEFAULT_RETURN_DAYS = ['Ngày 10', 'Ngày 11', 'Ngày 12'];
+
+    const OVERNIGHT_OPTIONS = [
+      'Tối ngày 10',
+      'Tối ngày 11',
+      'Đăng ký ngủ lều',
+      'Rời chùa 3h sáng',
+      'Đăng ký lưu trú'
+    ];
+
+    const MEAL_GROUPS = [
+      {
+        day: 'Ngày 08',
+        meals: ['Ngày 08: Uống cháo sữa']
+      },
+      {
+        day: 'Ngày 10',
+        meals: ['Ngày 10: Sáng', 'Ngày 10: Trưa', 'Ngày 10: Tối']
+      },
+      {
+        day: 'Ngày 11',
+        meals: [
+          'Ngày 11: Sáng',
+          'Ngày 11: Trưa',
+          'Ngày 11: Uống cháo sữa',
+          'Ngày 11: Ăn chiều (trẻ em, người không thọ giới)'
+        ]
+      }
+    ];
+
+    const DUTY_DAYS = ['Ngày 10', 'Ngày 11', 'Ngày 12'];
+    const DUTY_SHIFTS = ['Sáng', 'Chiều', 'Tối', 'Ban cố định'];
+
+    const TRANSPORT_OPTIONS = [
+      '04. Vĩnh Tân (Nhà đh Thu)',
+      '06. NVH thôn Thần Đồng (Nhà ĐH Lý)',
+      '05. Ngã tư Đồng Đỉnh',
+      '07. Dốc Nhân Lý',
+      '08. NVH thôn Điếm Rén',
+      '09. Chợ Mai Sưu',
+      '10. Trường THPT Tứ Sơn',
+      '11. Dốc Đèo Me (Cây xăng)',
+      '12. Gửi xe CB, CNV (Ao vè)',
+      '15. Ngã ba Mỹ An (gần chợ Gàng)',
+      '17. Cầu Trại Mạ',
+      '13. Thôn Đồng Quần (Nhà ĐH Loan)',
+      '03. Trường THCS Tân Mộc',
+      '02. Ngã tư Nam Điện',
+      '1. Thôn Đồng Quýt (nhà ĐH Hồng)',
+      '14. Thôn Vân Sơn, Quảng Hái,...',
+      '16. Ngã tư Mỹ An',
+      'Đi nhờ xe ĐT khác',
+      'Đi 1 chiều từ chùa về nhà',
+      'Đi 1 chiều từ nhà đến chùa',
+      'Tự túc',
+      'Miễn phí'
+    ];
+
+    // Sample initial records so users can immediately test editing, filtering, and export
+    const SEED_RECORDS = [
+      {
+        id: 'REG-2608-001',
+        createdAt: '2026-08-01T08:30:00',
+        updatedAt: '2026-08-02T14:15:00',
+        month: 'Tháng 08',
+        fullName: 'Trần Minh Tâm - Nhuận Hòa',
+        gender: 'Nam',
+        birthYear: '1986',
+        phone: '0987 654 321',
+        group: 'Tổ 1',
+        components: ['Chính thức', 'Gieo duyên'],
+        componentNote: '',
+        returnDays: ['Ngày 10', 'Ngày 11'],
+        arrivalSurvey: 'Đầu giờ khóa lễ',
+        arrivalTimeNote: 'Về từ sáng sớm ngày 10',
+        overnight: ['Tối ngày 10', 'Đăng ký lưu trú'],
+        meals: ['Ngày 10: Sáng', 'Ngày 10: Trưa', 'Ngày 10: Tối', 'Ngày 11: Sáng', 'Ngày 11: Trưa'],
+        duties: {
+          'Ngày 10': ['Sáng', 'Chiều', 'Tối'],
+          'Ngày 11': ['Sáng', 'Chiều'],
+          'Ngày 12': []
+        },
+        dutyNote: 'Hỗ trợ sắp xếp dép và hướng dẫn đại chúng',
+        transport: ['04. Vĩnh Tân (Nhà đh Thu)', 'Đi 1 chiều từ nhà đến chùa'],
+        performingArts: 'Không',
+        takingRefuge: 'Không',
+        status: 'Đã duyệt',
+        infoConfirm: 'Đã kiểm tra thông tin',
+        csApproved: 'CS Diệu Hạnh',
+        ldApproved: 'LĐ Quảng Đức',
+        notes: 'Đã xác nhận danh sách tổ 1',
+        rulesAgreed: true,
+        privacyAgreed: true,
+        editHistory: [
+          '02/08/2026 14:15: Cập nhật ngày về chùa thành [Ngày 10, Ngày 11]'
+        ]
+      },
+      {
+        id: 'REG-2608-002',
+        createdAt: '2026-08-03T10:05:00',
+        updatedAt: '2026-08-03T10:05:00',
+        month: 'Tháng 08',
+        fullName: 'Lê Thị Mai - Diệu Tuệ',
+        gender: 'Nữ',
+        birthYear: '1994',
+        phone: '0915 223 889',
+        group: 'Tổ 2',
+        components: ['CLB tuổi trẻ', 'Người thân, bạn bè...'],
+        componentNote: 'Đi cùng 1 người bạn',
+        returnDays: ['Ngày 11', 'Ngày 12'],
+        arrivalSurvey: 'Trước sám hối',
+        arrivalTimeNote: '',
+        overnight: ['Tối ngày 11', 'Đăng ký ngủ lều'],
+        meals: ['Ngày 11: Sáng', 'Ngày 11: Trưa', 'Ngày 11: Uống cháo sữa'],
+        duties: {
+          'Ngày 10': [],
+          'Ngày 11': ['Sáng', 'Chiều', 'Tối'],
+          'Ngày 12': ['Sáng', 'Chiều', 'Tối']
+        },
+        dutyNote: 'Tham gia phụng sự ẩm thực & thanh niên',
+        transport: ['09. Chợ Mai Sưu', 'Miễn phí'],
+        performingArts: 'Có',
+        takingRefuge: 'Có',
+        status: 'Chờ duyệt',
+        infoConfirm: 'Chờ xác nhận',
+        csApproved: '',
+        ldApproved: '',
+        notes: 'Đăng ký quy y trực tiếp',
+        rulesAgreed: true,
+        privacyAgreed: true,
+        editHistory: []
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let records = [];
+    let customReturnDays = [];
+    let editingRecordId = null;
+    let currentActiveId = null;
+    let quickModalRecordId = null;
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          records = [...SEED_RECORDS];
+          saveRecords();
+        } else {
+          const parsed = JSON.parse(raw);
+          records = Array.isArray(parsed) ? parsed : [...SEED_RECORDS];
+        }
+      } catch (err) {
+        console.error('Lỗi đọc dữ liệu localStorage:', err);
+        records = [...SEED_RECORDS];
+        showToast('Không thể đọc bộ nhớ trình duyệt, đang dùng dữ liệu mẫu.', 'warning');
+      }
+
+      // Collect any extra return days from saved records so they stay selectable
+      const extraSet = new Set();
+      records.forEach((r) => {
+        (r.returnDays || []).forEach((d) => {
+          if (!DEFAULT_RETURN_DAYS.includes(d)) extraSet.add(d);
+        });
+      });
+      customReturnDays = Array.from(extraSet);
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (err) {
+        console.error('Lỗi lưu localStorage:', err);
+        showToast('Cảnh báo: Không thể lưu dữ liệu vào trình duyệt.', 'error');
+      }
+      updateBadgeCount();
+    }
+
+    function updateBadgeCount() {
+      const badge = document.getElementById('total-count-badge');
+      if (badge) badge.textContent = records.length;
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION (Never uses alert() or confirm())
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-lotus-jade text-white border-lotus-jadeDark',
+        warning: 'bg-amber-600 text-white border-amber-700',
+        error: 'bg-rose-700 text-white border-rose-800',
+        info: 'bg-lotus-card text-lotus-ink border-lotus-border'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg flex items-center justify-between gap-3 transition-all ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span>${escapeHTML(message)}</span>
+        <button type="button" onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 4200);
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // RENDER FORM CONTROLS
+    // =========================================================================
+    function renderFormSections() {
+      // 1. Thành phần
+      const compContainer = document.getElementById('components-container');
+      compContainer.innerHTML = COMPONENT_OPTIONS.map((comp) => `
+        <label class="flex items-center gap-2.5 rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jadeSoft has-[:checked]:border-lotus-jade has-[:checked]:font-semibold has-[:checked]:text-lotus-jadeDark transition-all">
+          <input type="checkbox" name="components" value="${escapeHTML(comp)}" class="w-4 h-4 accent-lotus-jade rounded shrink-0" />
+          <span>${escapeHTML(comp)}</span>
+        </label>
+      `).join('');
+
+      // Populate component filter in list view
+      const filterComp = document.getElementById('list-filter-component');
+      if (filterComp) {
+        filterComp.innerHTML = '<option value="">Tất cả thành phần</option>' + COMPONENT_OPTIONS.map((c) =>
+          `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
+        ).join('');
+      }
+
+      // 2. Ngày về chùa
+      renderReturnDaysCheckboxes();
+
+      // 3. Ngủ lại chùa
+      const overnightContainer = document.getElementById('overnight-container');
+      overnightContainer.innerHTML = OVERNIGHT_OPTIONS.map((opt) => `
+        <label class="flex items-center gap-2.5 rounded-xl border border-lotus-border bg-white px-3.5 py-2.5 text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jadeSoft has-[:checked]:border-lotus-jade has-[:checked]:font-semibold has-[:checked]:text-lotus-jadeDark transition-all">
+          <input type="checkbox" name="overnight" value="${escapeHTML(opt)}" class="w-4 h-4 accent-lotus-jade rounded shrink-0" />
+          <span>${escapeHTML(opt)}</span>
+        </label>
+      `).join('');
+
+      // 4. Ăn uống tại chùa
+      const mealsContainer = document.getElementById('meals-container');
+      mealsContainer.innerHTML = MEAL_GROUPS.map((group) => `
+        <div class="p-3.5 rounded-xl bg-lotus-warm/55 border border-lotus-border">
+          <div class="text-xs font-bold uppercase tracking-wider text-lotus-jadeDark mb-2">${escapeHTML(group.day)}</div>
+          <div class="flex flex-wrap gap-2">
+            ${group.meals.map((meal) => {
+              const shortLabel = meal.includes(': ') ? meal.split(': ').slice(1).join(': ') : meal;
+              return `
+                <label class="inline-flex items-center gap-2 rounded-lg border border-lotus-border bg-white px-3 py-1.5 text-xs sm:text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jade has-[:checked]:text-white has-[:checked]:border-lotus-jade font-medium transition-all">
+                  <input type="checkbox" name="meals" value="${escapeHTML(meal)}" class="accent-amber-200 rounded" />
+                  <span>${escapeHTML(shortLabel)}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // 5. Phận sự theo từng ngày + nút chọn Cả sáng, chiều, tối
+      const dutyContainer = document.getElementById('duty-days-container');
+      dutyContainer.innerHTML = DUTY_DAYS.map((day) => {
+        const safeDayId = day.replace(/\s+/g, '-');
+        return `
+          <div class="p-4 rounded-xl bg-lotus-warm/50 border border-lotus-border flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-bold text-sm text-lotus-jadeDark">${escapeHTML(day)}</span>
+                <button
+                  type="button"
+                  onclick="selectAllShiftsForDay('${escapeHTML(day)}')"
+                  class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white hover:bg-lotus-jade hover:text-white text-lotus-jadeDark border border-lotus-jade/30 transition-colors cursor-pointer"
+                >
+                  Cả sáng, chiều, tối
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2" id="duty-group-${safeDayId}">
+                ${DUTY_SHIFTS.map((shift) => `
+                  <label class="flex items-center gap-2 rounded-lg border border-lotus-border bg-white px-2.5 py-2 text-xs sm:text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jadeSoft has-[:checked]:border-lotus-jade has-[:checked]:font-semibold has-[:checked]:text-lotus-jadeDark">
+                    <input
+                      type="checkbox"
+                      name="duty_${escapeHTML(day)}"
+                      value="${escapeHTML(shift)}"
+                      class="w-4 h-4 accent-lotus-jade rounded"
+                    />
+                    <span>${escapeHTML(shift)}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 6. Điểm đón xe & hình thức đi lại
+      renderTransportOptions();
+    }
+
+    function renderReturnDaysCheckboxes(selectedDays = []) {
+      const container = document.getElementById('return-days-container');
+      if (!container) return;
+      const allDays = [...DEFAULT_RETURN_DAYS, ...customReturnDays];
+
+      container.innerHTML = allDays.map((day) => {
+        const checked = selectedDays.includes(day) ? 'checked' : '';
+        return `
+          <label class="inline-flex items-center gap-2 rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm cursor-pointer hover:bg-lotus-goldLight has-[:checked]:bg-lotus-gold has-[:checked]:text-white has-[:checked]:border-lotus-gold font-semibold transition-all">
+            <input type="checkbox" name="returnDays" value="${escapeHTML(day)}" ${checked} class="accent-white rounded" />
+            <span>${escapeHTML(day)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function addCustomReturnDay() {
+      const input = document.getElementById('custom-day-input');
+      const val = (input.value || '').trim();
+      if (!val) {
+        showToast('Vui lòng nhập tên ngày về chùa cần thêm.', 'warning');
+        return;
+      }
+      const allDays = [...DEFAULT_RETURN_DAYS, ...customReturnDays];
+      if (!allDays.includes(val)) {
+        customReturnDays.push(val);
+      }
+      const currentSelected = Array.from(document.querySelectorAll('input[name="returnDays"]:checked')).map((el) => el.value);
+      if (!currentSelected.includes(val)) currentSelected.push(val);
+
+      renderReturnDaysCheckboxes(currentSelected);
+      input.value = '';
+      showToast(`Đã thêm và chọn "${val}".`, 'success');
+    }
+
+    function selectAllShiftsForDay(day) {
+      const boxes = document.querySelectorAll(`input[name="duty_${CSS.escape(day)}"]`);
+      const targetShifts = ['Sáng', 'Chiều', 'Tối'];
+      let allChecked = true;
+      boxes.forEach((box) => {
+        if (targetShifts.includes(box.value) && !box.checked) {
+          allChecked = false;
+        }
+      });
+
+      boxes.forEach((box) => {
+        if (targetShifts.includes(box.value)) {
+          box.checked = !allChecked;
+        }
+      });
+
+      showToast(
+        !allChecked
+          ? `Đã chọn cả Sáng, Chiều, Tối cho ${day}.`
+          : `Đã bỏ chọn Sáng, Chiều, Tối cho ${day}.`,
+        'info'
+      );
+    }
+
+    function selectAllShiftsAllDays() {
+      DUTY_DAYS.forEach((day) => {
+        const boxes = document.querySelectorAll(`input[name="duty_${CSS.escape(day)}"]`);
+        boxes.forEach((box) => {
+          if (['Sáng', 'Chiều', 'Tối'].includes(box.value)) {
+            box.checked = true;
+          }
+        });
+      });
+      showToast('Đã chọn cả Sáng, Chiều, Tối cho tất cả các ngày.', 'success');
+    }
+
+    function renderTransportOptions(preselected = null) {
+      const container = document.getElementById('transport-container');
+      if (!container) return;
+
+      const query = (document.getElementById('transport-filter')?.value || '').trim().toLowerCase();
+      const currentlyChecked = preselected || Array.from(document.querySelectorAll('input[name="transport"]:checked')).map((el) => el.value);
+
+      const filtered = TRANSPORT_OPTIONS.filter((opt) => opt.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-center py-6 text-sm text-lotus-muted">Không tìm thấy điểm đón phù hợp.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((opt) => {
+        const checked = currentlyChecked.includes(opt) ? 'checked' : '';
+        return `
+          <label class="flex items-start gap-2.5 rounded-xl border border-lotus-border bg-white px-3 py-2.5 text-xs sm:text-sm cursor-pointer hover:bg-lotus-jadeSoft/50 has-[:checked]:bg-lotus-jadeSoft has-[:checked]:border-lotus-jade has-[:checked]:font-semibold has-[:checked]:text-lotus-jadeDark transition-all">
+            <input type="checkbox" name="transport" value="${escapeHTML(opt)}" ${checked} class="mt-0.5 w-4 h-4 accent-lotus-jade rounded shrink-0" />
+            <span class="leading-snug">${escapeHTML(opt)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleCustomGroupInput() {
+      const select = document.getElementById('field-group');
+      const customInput = document.getElementById('field-group-custom');
+      if (select.value === 'Tùy chọn khác') {
+        customInput.classList.remove('hidden');
+        customInput.required = true;
+      } else {
+        customInput.classList.add('hidden');
+        customInput.required = false;
+      }
+    }
+
+    // =========================================================================
+    // FORM SUBMISSION & EDITING
+    // =========================================================================
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      try {
+        const returnDays = Array.from(document.querySelectorAll('input[name="returnDays"]:checked')).map((el) => el.value);
+        if (returnDays.length === 0) {
+          showToast('Vui lòng chọn ít nhất một Ngày về chùa.', 'warning');
+          document.getElementById('return-days-container')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const groupSelect = document.getElementById('field-group').value;
+        const customGroup = document.getElementById('field-group-custom').value.trim();
+        const finalGroup = groupSelect === 'Tùy chọn khác' && customGroup ? customGroup : groupSelect;
+
+        const duties = {};
+        DUTY_DAYS.forEach((day) => {
+          duties[day] = Array.from(document.querySelectorAll(`input[name="duty_${CSS.escape(day)}"]:checked`)).map((el) => el.value);
+        });
+
+        const nowISO = new Date().toISOString();
+        const nowFormatted = formatDateTimeVN(nowISO);
+
+        const payload = {
+          month: document.getElementById('field-month').value,
+          fullName: document.getElementById('field-fullname').value.trim(),
+          gender: document.querySelector('input[name="gender"]:checked')?.value || 'Nam',
+          birthYear: document.getElementById('field-birthyear').value.trim(),
+          phone: document.getElementById('field-phone').value.trim(),
+          group: finalGroup,
+          components: Array.from(document.querySelectorAll('input[name="components"]:checked')).map((el) => el.value),
+          componentNote: document.getElementById('field-component-note').value.trim(),
+          returnDays,
+          arrivalSurvey: document.getElementById('field-arrival-survey').value,
+          arrivalTimeNote: document.getElementById('field-arrival-time-note').value.trim(),
+          overnight: Array.from(document.querySelectorAll('input[name="overnight"]:checked')).map((el) => el.value),
+          meals: Array.from(document.querySelectorAll('input[name="meals"]:checked')).map((el) => el.value),
+          duties,
+          dutyNote: document.getElementById('field-duty-note').value.trim(),
+          transport: Array.from(document.querySelectorAll('input[name="transport"]:checked')).map((el) => el.value),
+          performingArts: document.querySelector('input[name="performingArts"]:checked')?.value || 'Không',
+          takingRefuge: document.querySelector('input[name="takingRefuge"]:checked')?.value || 'Không',
+          status: document.getElementById('field-status').value,
+          infoConfirm: document.getElementById('field-info-confirm').value,
+          csApproved: document.getElementById('field-cs-approved').value.trim(),
+          ldApproved: document.getElementById('field-ld-approved').value.trim(),
+          notes: document.getElementById('field-notes').value.trim(),
+          rulesAgreed: document.getElementById('field-rules').checked,
+          privacyAgreed: document.getElementById('field-privacy').checked,
+          updatedAt: nowISO
+        };
+
+        if (editingRecordId) {
+          const idx = records.findIndex((r) => r.id === editingRecordId);
+          if (idx !== -1) {
+            const oldDays = (records[idx].returnDays || []).join(', ');
+            const newDays = returnDays.join(', ');
+            const history = Array.isArray(records[idx].editHistory) ? [...records[idx].editHistory] : [];
+            if (oldDays !== newDays) {
+              history.unshift(`${nowFormatted}: Cập nhật ngày về chùa từ [${oldDays || 'Chưa chọn'}] thành [${newDays}]`);
+            } else {
+              history.unshift(`${nowFormatted}: Cập nhật thông tin hồ sơ đăng ký`);
+            }
+
+            records[idx] = {
+              ...records[idx],
+              ...payload,
+              editHistory: history
+            };
+            currentActiveId = records[idx].id;
+            saveRecords();
+            showToast(`Đã cập nhật hồ sơ của ${payload.fullName}.`, 'success');
+          }
+        } else {
+          const newId = 'REG-' + Date.now().toString().slice(-6);
+          const newRecord = {
+            id: newId,
+            createdAt: nowISO,
+            ...payload,
+            editHistory: [`${nowFormatted}: Tạo đăng ký mới (${payload.month})`]
+          };
+          records.unshift(newRecord);
+          currentActiveId = newId;
+          saveRecords();
+          showToast(`Đăng ký thành công cho ${payload.fullName}! Bạn có thể sửa ngày về chùa bất kỳ lúc nào.`, 'success');
+        }
+
+        renderActiveSummaryCard(currentActiveId);
+        renderRecordsList();
+        resetFormToNew(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Lỗi khi lưu đăng ký:', err);
+        showToast('Có lỗi xảy ra khi lưu đăng ký. Vui lòng thử lại.', 'error');
+      }
+    }
+
+    function loadRecordIntoForm(id) {
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
+
+      editingRecordId = rec.id;
+      currentActiveId = rec.id;
+      switchView('form');
+
+      document.getElementById('form-mode-heading').textContent = 'Chỉnh Sửa Phiếu Đăng Ký Về Chùa';
+      document.getElementById('submit-btn-label').textContent = 'Lưu Cập Nhật Đăng Ký';
+      document.getElementById('editing-indicator').classList.remove('hidden');
+      document.getElementById('editing-record-name').textContent = `${rec.fullName} (${rec.id})`;
+
+      document.getElementById('field-month').value = rec.month || 'Tháng 08';
+      document.getElementById('field-fullname').value = rec.fullName || '';
+      document.getElementById('field-birthyear').value = rec.birthYear || '';
+      document.getElementById('field-phone').value = rec.phone || '';
+
+      const genderRadio = document.querySelector(`input[name="gender"][value="${CSS.escape(rec.gender || 'Nam')}"]`);
+      if (genderRadio) genderRadio.checked = true;
+
+      const standardGroups = ['Tổ 1', 'Tổ 2', 'Tổ 3', 'Tổ 4', 'Tổ 5'];
+      const groupSelect = document.getElementById('field-group');
+      const customGroupInput = document.getElementById('field-group-custom');
+      if (standardGroups.includes(rec.group)) {
+        groupSelect.value = rec.group;
+        customGroupInput.classList.add('hidden');
+        customGroupInput.value = '';
+      } else {
+        groupSelect.value = 'Tùy chọn khác';
+        customGroupInput.classList.remove('hidden');
+        customGroupInput.value = rec.group || '';
+      }
+
+      // Checkboxes: components, overnight, meals
+      setCheckboxGroup('components', rec.components || []);
+      document.getElementById('field-component-note').value = rec.componentNote || '';
+
+      // Return days
+      (rec.returnDays || []).forEach((d) => {
+        if (!DEFAULT_RETURN_DAYS.includes(d) && !customReturnDays.includes(d)) {
+          customReturnDays.push(d);
+        }
+      });
+      renderReturnDaysCheckboxes(rec.returnDays || []);
+      document.getElementById('field-arrival-survey').value = rec.arrivalSurvey || 'Đầu giờ khóa lễ';
+      document.getElementById('field-arrival-time-note').value = rec.arrivalTimeNote || '';
+
+      setCheckboxGroup('overnight', rec.overnight || []);
+      setCheckboxGroup('meals', rec.meals || []);
+
+      // Duties per day
+      DUTY_DAYS.forEach((day) => {
+        const dayShifts = (rec.duties && rec.duties[day]) || [];
+        document.querySelectorAll(`input[name="duty_${CSS.escape(day)}"]`).forEach((box) => {
+          box.checked = dayShifts.includes(box.value);
+        });
+      });
+      document.getElementById('field-duty-note').value = rec.dutyNote || '';
+
+      // Transport
+      renderTransportOptions(rec.transport || []);
+
+      // Additional & approval
+      const artsRadio = document.querySelector(`input[name="performingArts"][value="${CSS.escape(rec.performingArts || 'Không')}"]`);
+      if (artsRadio) artsRadio.checked = true;
+      const refugeRadio = document.querySelector(`input[name="takingRefuge"][value="${CSS.escape(rec.takingRefuge || 'Không')}"]`);
+      if (refugeRadio) refugeRadio.checked = true;
+
+      document.getElementById('field-status').value = rec.status || 'Chờ duyệt';
+      document.getElementById('field-info-confirm').value = rec.infoConfirm || 'Chờ xác nhận';
+      document.getElementById('field-cs-approved').value = rec.csApproved || '';
+      document.getElementById('field-ld-approved').value = rec.ldApproved || '';
+      document.getElementById('field-notes').value = rec.notes || '';
+      document.getElementById('field-rules').checked = Boolean(rec.rulesAgreed);
+      document.getElementById('field-privacy').checked = Boolean(rec.privacyAgreed);
+
+      showToast(`Đã tải hồ sơ của ${rec.fullName} để chỉnh sửa.`, 'info');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCheckboxGroup(name, values) {
+      document.querySelectorAll(`input[name="${CSS.escape(name)}"]`).forEach((box) => {
+        box.checked = values.includes(box.value);
+      });
+    }
+
+    function resetFormToNew(scroll = false) {
+      editingRecordId = null;
+      document.getElementById('retreat-form').reset();
+      document.getElementById('field-month').value = 'Tháng 08';
+      document.getElementById('field-group-custom').classList.add('hidden');
+      document.getElementById('form-mode-heading').textContent = 'Phiếu Đăng Ký Về Chùa Tu Học';
+      document.getElementById('submit-btn-label').textContent = 'Gửi Đăng Ký Về Chùa';
+      document.getElementById('editing-indicator').classList.add('hidden');
+      renderReturnDaysCheckboxes([]);
+      renderTransportOptions([]);
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // QUICK EDIT RETURN DAYS MODAL ("Sửa ngày về chùa")
+    // =========================================================================
+    function openQuickDateModal(id) {
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
+
+      quickModalRecordId = rec.id;
+      currentActiveId = rec.id;
+      document.getElementById('modal-date-title').textContent = `Sửa Ngày Về Chùa — ${rec.fullName}`;
+
+      const allDays = [...DEFAULT_RETURN_DAYS, ...customReturnDays];
+      const boxContainer = document.getElementById('modal-days-checkboxes');
+      boxContainer.innerHTML = allDays.map((day) => {
+        const checked = (rec.returnDays || []).includes(day) ? 'checked' : '';
+        return `
+          <label class="inline-flex items-center gap-2 rounded-xl border border-lotus-border bg-white px-3.5 py-2 text-sm cursor-pointer has-[:checked]:bg-lotus-gold has-[:checked]:text-white has-[:checked]:border-lotus-gold font-semibold">
+            <input type="checkbox" name="modalReturnDays" value="${escapeHTML(day)}" ${checked} class="accent-white rounded" />
+            <span>${escapeHTML(day)}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('modal-arrival-survey').value = rec.arrivalSurvey || 'Đầu giờ khóa lễ';
+      document.getElementById('modal-arrival-note').value = rec.arrivalTimeNote || '';
+
+      const histEl = document.getElementById('modal-edit-history');
+      if (rec.editHistory && rec.editHistory.length > 0) {
+        histEl.classList.remove('hidden');
+        histEl.innerHTML = `<div class="font-semibold text-lotus-ink mb-1">Lịch sử cập nhật:</div>` +
+          rec.editHistory.map((h) => `<div>• ${escapeHTML(h)}</div>`).join('');
+      } else {
+        histEl.classList.add('hidden');
+      }
+
+      document.getElementById('quick-date-modal').classList.remove('hidden');
+    }
+
+    function closeQuickDateModal() {
+      quickModalRecordId = null;
+      document.getElementById('quick-date-modal').classList.add('hidden');
+    }
+
+    function saveQuickDateModal() {
+      if (!quickModalRecordId) return;
+      const idx = records.findIndex((r) => r.id === quickModalRecordId);
+      if (idx === -1) return;
+
+      const selectedDays = Array.from(document.querySelectorAll('input[name="modalReturnDays"]:checked')).map((el) => el.value);
+      if (selectedDays.length === 0) {
+        showToast('Vui lòng chọn ít nhất một ngày về chùa.', 'warning');
+        return;
+      }
+
+      const survey = document.getElementById('modal-arrival-survey').value;
+      const note = document.getElementById('modal-arrival-note').value.trim();
+      const nowISO = new Date().toISOString();
+      const nowStr = formatDateTimeVN(nowISO);
+
+      const prevDays = (records[idx].returnDays || []).join(', ');
+      const nextDays = selectedDays.join(', ');
+      const history = Array.isArray(records[idx].editHistory) ? [...records[idx].editHistory] : [];
+      history.unshift(`${nowStr}: Đổi ngày về chùa [${prevDays || 'Chưa rõ'} → ${nextDays}] • ${survey}`);
+
+      records[idx] = {
+        ...records[idx],
+        returnDays: selectedDays,
+        arrivalSurvey: survey,
+        arrivalTimeNote: note,
+        updatedAt: nowISO,
+        editHistory: history
+      };
+
+      saveRecords();
+      renderActiveSummaryCard(records[idx].id);
+      renderRecordsList();
+      closeQuickDateModal();
+      showToast(`Đã cập nhật ngày về chùa thành: ${nextDays}`, 'success');
+    }
+
+    // =========================================================================
+    // ACTIVE SUMMARY CARD & LIST VIEW
+    // =========================================================================
+    function renderActiveSummaryCard(id) {
+      const card = document.getElementById('active-summary-card');
+      const rec = records.find((r) => r.id === id);
+      if (!rec) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      card.classList.remove('hidden');
+      document.getElementById('summary-code').textContent = `${rec.id} • ${rec.month}`;
+      const statusPill = document.getElementById('summary-status-pill');
+      statusPill.textContent = rec.status;
+      statusPill.className = rec.status === 'Đã duyệt'
+        ? 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200'
+        : 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+
+      document.getElementById('summary-title').textContent = `${rec.fullName} — ${rec.group}`;
+      document.getElementById('summary-days-line').textContent =
+        `Ngày về chùa: ${(rec.returnDays || []).join(', ')} (${rec.arrivalSurvey || 'Đầu giờ khóa lễ'})`;
+      document.getElementById('summary-details-line').textContent =
+        `Thành phần: ${(rec.components || []).join(', ') || 'Chưa chọn'} • Điểm đón: ${(rec.transport || []).slice(0, 2).join(', ') || 'Chưa chọn'}`;
+    }
+
+    function dismissSummaryCard() {
+      document.getElementById('active-summary-card').classList.add('hidden');
+    }
+
+    function switchView(viewName) {
+      const formView = document.getElementById('view-form');
+      const listView = document.getElementById('view-list');
+      const formBtn = document.getElementById('tab-form-btn');
+      const listBtn = document.getElementById('tab-list-btn');
+
+      if (viewName === 'list') {
+        formView.classList.add('hidden');
+        listView.classList.remove('hidden');
+        listBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-lotus-jade text-white shadow-sm cursor-pointer';
+        formBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-lotus-ink hover:bg-white/70 cursor-pointer';
+        renderRecordsList();
+      } else {
+        listView.classList.add('hidden');
+        formView.classList.remove('hidden');
+        formBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-lotus-jade text-white shadow-sm cursor-pointer';
+        listBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-lotus-ink hover:bg-white/70 cursor-pointer';
+      }
+    }
+
+    function formatDutiesSummary(dutiesObj = {}) {
+      const parts = [];
+      DUTY_DAYS.forEach((day) => {
+        const shifts = dutiesObj[day] || [];
+        if (shifts.length > 0) {
+          parts.push(`${day}: ${shifts.join(', ')}`);
+        }
+      });
+      return parts.length > 0 ? parts.join(' | ') : 'Không đăng ký phận sự';
+    }
+
+    function renderRecordsList() {
+      updateBadgeCount();
+
+      // KPIs
+      const approvedCount = records.filter((r) => r.status === 'Đã duyệt').length;
+      const overnightCount = records.filter((r) => (r.overnight || []).length > 0).length;
+      const dutyCount = records.filter((r) =>
+        DUTY_DAYS.some((d) => ((r.duties && r.duties[d]) || []).length > 0)
+      ).length;
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-lotus-warm/70 border border-lotus-border">
+          <div class="text-xs text-lotus-muted">Tổng đăng ký</div>
+          <div class="text-xl font-bold text-lotus-ink mt-0.5">${records.length}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+          <div class="text-xs text-emerald-800">Đã duyệt</div>
+          <div class="text-xl font-bold text-emerald-900 mt-0.5">${approvedCount}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-lotus-jadeSoft/70 border border-lotus-jade/25">
+          <div class="text-xs text-lotus-jadeDark">Có ngủ qua đêm</div>
+          <div class="text-xl font-bold text-lotus-jadeDark mt-0.5">${overnightCount}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-lotus-goldLight border border-amber-200">
+          <div class="text-xs text-amber-900">Có đăng ký phận sự</div>
+          <div class="text-xl font-bold text-amber-950 mt-0.5">${dutyCount}</div>
+        </div>
+      `;
+
+      // Filtering
+      const searchVal = (document.getElementById('list-search')?.value || '').trim().toLowerCase();
+      const compFilter = document.getElementById('list-filter-component')?.value || '';
+      const statusFilter = document.getElementById('list-filter-status')?.value || '';
+
+      const filtered = records.filter((r) => {
+        const matchesSearch = !searchVal ||
+          (r.fullName || '').toLowerCase().includes(searchVal) ||
+          (r.phone || '').toLowerCase().includes(searchVal) ||
+          (r.group || '').toLowerCase().includes(searchVal) ||
+          (r.transport || []).join(' ').toLowerCase().includes(searchVal);
+
+        const matchesComp = !compFilter || (r.components || []).includes(compFilter);
+        const matchesStatus = !statusFilter || r.status === statusFilter;
+
+        return matchesSearch && matchesComp && matchesStatus;
+      });
+
+      const container = document.getElementById('records-list-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-lotus-card border border-lotus-border rounded-2xl p-8 text-center text-sm text-lotus-muted shadow-zen">
+            Không tìm thấy hồ sơ đăng ký nào khớp với bộ lọc hiện tại.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((rec) => {
+        const statusBadge = rec.status === 'Đã duyệt'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : 'bg-amber-100 text-amber-800 border-amber-200';
+
+        return `
+          <article class="bg-lotus-card border border-lotus-border rounded-2xl p-5 shadow-zen hover:border-lotus-jade/40 transition-all">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <div class="space-y-2 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-lotus-warm text-lotus-muted">${escapeHTML(rec.id)}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-lotus-jadeSoft text-lotus-jadeDark">${escapeHTML(rec.month)}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${statusBadge}">${escapeHTML(rec.status)}</span>
+                  <span class="text-xs text-lotus-muted">${escapeHTML(rec.infoConfirm || 'Chờ xác nhận')}</span>
+                </div>
+
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 class="font-serif text-lg font-bold text-lotus-ink">${escapeHTML(rec.fullName)}</h3>
+                  <span class="text-xs sm:text-sm text-lotus-muted">• ${escapeHTML(rec.gender)} (${escapeHTML(rec.birthYear)}) • ${escapeHTML(rec.phone)} • <strong>${escapeHTML(rec.group)}</strong></span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm pt-1">
+                  <div class="p-2.5 rounded-xl bg-lotus-goldLight/70 border border-amber-200/70">
+                    <span class="font-semibold text-amber-950">Ngày về chùa:</span>
+                    <span class="font-bold text-lotus-jadeDark">${escapeHTML((rec.returnDays || []).join(', ') || 'Chưa chọn')}</span>
+                    <span class="text-lotus-muted">(${escapeHTML(rec.arrivalSurvey || '')})</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-lotus-warm/60 border border-lotus-border">
+                    <span class="font-semibold text-lotus-ink">Thành phần:</span>
+                    <span>${escapeHTML((rec.components || []).join(', ') || '—')}</span>
+                    ${rec.componentNote ? `<span class="text-lotus-muted"> (${escapeHTML(rec.componentNote)})</span>` : ''}
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-lotus-warm/45 border border-lotus-border">
+                    <span class="font-semibold text-lotus-ink">Ngủ &amp; Ăn uống:</span>
+                    <span>Ngủ: ${escapeHTML((rec.overnight || []).join(', ') || 'Không')} • Ăn: ${escapeHTML((rec.meals || []).join(', ') || 'Không')}</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-lotus-warm/45 border border-lotus-border">
+                    <span class="font-semibold text-lotus-ink">Phận sự:</span>
+                    <span>${escapeHTML(formatDutiesSummary(rec.duties))}</span>
+                  </div>
+                </div>
+
+                <div class="text-xs sm:text-sm text-lotus-muted">
+                  <strong class="text-lotus-ink">Điểm đón &amp; đi lại:</strong> ${escapeHTML((rec.transport || []).join(' • ') || 'Không chọn')}
+                  ${rec.performingArts === 'Có' || rec.takingRefuge === 'Có'
+                    ? `<span class="ml-2 inline-block text-xs font-semibold text-lotus-jadeDark">[${rec.performingArts === 'Có' ? 'Văn nghệ' : ''}${rec.performingArts === 'Có' && rec.takingRefuge === 'Có' ? ' • ' : ''}${rec.takingRefuge === 'Có' ? 'Quy y trực tiếp' : ''}]</span>`
+                    : ''}
+                </div>
+
+                ${(rec.csApproved || rec.ldApproved || rec.notes) ? `
+                  <div class="text-xs text-lotus-muted bg-lotus-warm/40 px-3 py-2 rounded-lg">
+                    ${rec.csApproved ? `<span><strong>CS duyệt:</strong> ${escapeHTML(rec.csApproved)} </span>` : ''}
+                    ${rec.ldApproved ? `<span>• <strong>LĐ duyệt:</strong> ${escapeHTML(rec.ldApproved)} </span>` : ''}
+                    ${rec.notes ? `<span>• <strong>Ghi chú:</strong> ${escapeHTML(rec.notes)}</span>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-row lg:flex-col gap-2 shrink-0">
+                <button
+                  type="button"
+                  onclick="openQuickDateModal('${escapeHTML(rec.id)}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-lotus-gold hover:bg-amber-700 text-white transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>Sửa ngày về chùa</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="loadRecordIntoForm('${escapeHTML(rec.id)}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-lotus-jadeSoft hover:bg-lotus-jade hover:text-white text-lotus-jadeDark border border-lotus-jade/30 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>Sửa toàn bộ</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteRecord('${escapeHTML(rec.id)}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>Xóa</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function deleteRecord(id) {
+      const target = records.find((r) => r.id === id);
+      if (!target) return;
+      records = records.filter((r) => r.id !== id);
+      if (currentActiveId === id) {
+        currentActiveId = null;
+        dismissSummaryCard();
+      }
+      if (editingRecordId === id) {
+        resetFormToNew(false);
+      }
+      saveRecords();
+      renderRecordsList();
+      showToast(`Đã xóa hồ sơ của ${target.fullName}.`, 'info');
+    }
+
+    // =========================================================================
+    // CSV EXPORT (For Google Sheet synchronization)
+    // =========================================================================
+    function exportToCSV() {
+      if (records.length === 0) {
+        showToast('Không có dữ liệu để xuất CSV.', 'warning');
+        return;
+      }
+
+      const headers = [
+        'Mã hồ sơ',
+        'Tháng',
+        'Họ và tên',
+        'Giới tính',
+        'Năm sinh',
+        'Điện thoại',
+        'Tổ',
+        'Thành phần',
+        'Ghi chú thành phần',
+        'Ngày về chùa',
+        'Khảo sát thời gian về',
+        'Ghi chú thời gian về',
+        'Ngủ lại chùa',
+        'Ăn uống tại chùa',
+        'Phận sự',
+        'Ghi chú phận sự',
+        'Điểm đón xe & đi lại',
+        'Văn nghệ',
+        'Quy y trực tiếp',
+        'Trạng thái',
+        'Xác nhận thông tin',
+        'CS duyệt',
+        'LĐ duyệt',
+        'Ghi chú'
+      ];
+
+      const rows = records.map((r) => [
+        r.id,
+        r.month,
+        r.fullName,
+        r.gender,
+        r.birthYear,
+        r.phone,
+        r.group,
+        (r.components || []).join('; '),
+        r.componentNote || '',
+        (r.returnDays || []).join('; '),
+        r.arrivalSurvey || '',
+        r.arrivalTimeNote || '',
+        (r.overnight || []).join('; '),
+        (r.meals || []).join('; '),
+        formatDutiesSummary(r.duties),
+        r.dutyNote || '',
+        (r.transport || []).join('; '),
+        r.performingArts || '',
+        r.takingRefuge || '',
+        r.status || '',
+        r.infoConfirm || '',
+        r.csApproved || '',
+        r.ldApproved || '',
+        r.notes || ''
+      ]);
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `26_Dang_ky_ve_chua_tu_hoc_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Đã xuất file CSV thành công để nhập vào Google Sheet.', 'success');
+    }
+
+    function formatDateTimeVN(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleString('vi-VN', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return isoStr;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadRecords();
+      renderFormSections();
+      renderRecordsList();
+      if (records.length > 0) {
+        currentActiveId = records[0].id;
+        renderActiveSummaryCard(currentActiveId);
+      }
+    });
+  </script>
+</body>
+</html>
